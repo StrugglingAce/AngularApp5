@@ -1,0 +1,33 @@
+<div class="directory-container">
+  <div class="header-section">
+    <h1>Game Asset Directory</h1>
+    <input 
+      type="text" 
+      class="search-bar" 
+      placeholder="Search by title or category (e.g., 3D Model)..." 
+      (input)="updateSearch($event)">
+  </div>
+
+  <div *ngIf="loading()" class="status">Loading assets...</div>
+  <div *ngIf="error()" class="error">{{ error() }}</div>
+
+  <div class="asset-grid" *ngIf="!loading() && !error()">
+    <div class="asset-card" *ngFor="let asset of filteredAssets()">
+      
+      <img [src]="asset.imageUrl" [alt]="asset.title" class="card-img">
+      
+      <div class="card-content">
+        <span class="category-badge">{{ asset.category }}</span>
+        <h3>{{ asset.title }}</h3>
+        <p class="price">{{ asset.price === 0 ? 'FREE' : '$' + asset.price }}</p>
+        
+        <a [routerLink]="['/assets', asset.id]" class="view-btn">View Details</a>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div *ngIf="filteredAssets().length === 0 && !loading()" class="status">
+    No assets found matching "{{ searchQuery() }}".
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<div class="detail-container" *ngIf="!loading() && asset()">
+  <a routerLink="/assets" class="back-link">← Back to Directory</a>
+
+  <div class="detail-grid">
+    <div class="image-section">
+      <img [src]="asset()?.imageUrl" [alt]="asset()?.title">
+    </div>
+
+    <div class="info-section">
+      <span class="badge">{{ asset()?.category }}</span>
+      <h2>{{ asset()?.title }}</h2>
+      <p class="creator">Created by: {{ asset()?.creator }}</p>
+      
+      <div class="specs">
+        <p><strong>File Size:</strong> {{ asset()?.fileSize }}</p>
+        <p class="price">{{ asset()?.price === 0 ? 'FREE' : '$' + asset()?.price }}</p>
+      </div>
+
+      <p class="desc">{{ asset()?.description }}</p>
+
+      <button 
+        class="action-btn" 
+        [class.in-queue]="isInQueue()"
+        (click)="assetStore.addToQueue(asset()!)"
+        [disabled]="isInQueue()">
+        {{ isInQueue() ? '✓ Added to Download Queue' : 'Add to Download Queue' }}
+      </button>
+      
+      <p class="queue-status">Items in Queue: {{ assetStore.queueCount() }}</p>
+    </div>
+  </div>
+</div>
